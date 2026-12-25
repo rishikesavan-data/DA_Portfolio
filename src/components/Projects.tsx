@@ -253,7 +253,7 @@ const Projects = () => {
                       </div>
 
                       {/* Card info */}
-                      <div className="p-4 flex justify-between items-start gap-3">
+                      <div className="p-4 pb-2.5 flex flex-col items-start gap-2 text-left">
                         <h3 className="font-display text-base font-semibold group-hover:text-primary transition-colors">
                           {project.title}
                         </h3>
@@ -264,7 +264,7 @@ const Projects = () => {
 
                       {/* Tap hint */}
                       {expandedIndex !== i && (
-                        <p className="text-xs text-muted-foreground px-4 pb-3">
+                        <p className="text-xs text-muted-foreground px-4 pb-4 text-left">
                           Tap to view details
                         </p>
                       )}

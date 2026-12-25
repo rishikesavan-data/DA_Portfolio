@@ -621,6 +621,13 @@ function runCanvasFallback(
 
 export function runInkThemeTransition(options: InkTransitionOptions) {
   cancelActiveTransition();
+
+  // Use default standard theme switch on mobile viewports (< 768px)
+  if (typeof window !== "undefined" && window.innerWidth < 768) {
+    options.onApplyTheme();
+    return;
+  }
+
   const runId = activeRunId;
   const doc = document as DocumentWithViewTransition;
 

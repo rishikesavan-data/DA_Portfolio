@@ -1,6 +1,5 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Database,
   Code,
@@ -95,7 +94,6 @@ const skillGroups: SkillGroup[] = [
 const Skills = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px 0px" });
-  const isMobile = useIsMobile();
 
   return (
     <section id="skills" className="section-padding relative" ref={ref}>
@@ -114,7 +112,7 @@ const Skills = () => {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {skillGroups.map((group, gi) => (
             <motion.div
               key={group.category}
@@ -122,25 +120,41 @@ const Skills = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 * gi }}
             >
-              <h3 className="font-display text-lg font-semibold mb-5 text-muted-foreground">
+              <h3 className="font-display text-lg font-semibold mb-2.5 md:mb-5 text-muted-foreground">
                 {group.category}
               </h3>
-              <div className="grid grid-cols-2 gap-3">
+
+              {/* Mobile: compact bullet-point list without decorative icons */}
+              <ul className="md:hidden list-disc pl-5 space-y-1.5 text-sm text-foreground">
+                {group.skills.map((skill) => (
+                  <li key={skill.name} className="leading-snug break-words">
+                    <span className="font-medium">{skill.name}</span>
+                    {skill.detail && (
+                      <span className="text-xs text-muted-foreground ml-1">
+                        {skill.detail}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Tablet & Desktop: unchanged icon card grid */}
+              <div className="hidden md:grid grid-cols-2 gap-3">
                 {group.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="glass-panel h-full min-h-16 md:min-h-20 px-2 py-2 flex flex-col items-center justify-center gap-1 md:gap-2 hover-lift glow-border group cursor-default"
+                    className="glass-panel h-full min-h-20 px-2 py-2 flex flex-col items-center justify-center gap-2 hover-lift glow-border group cursor-default"
                   >
                     <skill.icon
-                      size={isMobile ? 18 : 24}
+                      size={24}
                       className="text-primary dark:text-[#CDCDCD] group-hover:rotate-12 transition-transform shrink-0"
                     />
                     <div className="flex flex-col items-center">
-                      <span className="text-[10px] md:text-xs font-medium text-center leading-tight break-words">
+                      <span className="text-xs font-medium text-center leading-tight break-words">
                         {skill.name}
                       </span>
                       {skill.detail && (
-                        <span className="text-[9px] md:text-[10px] text-muted-foreground text-center leading-tight mt-0.5">
+                        <span className="text-[10px] text-muted-foreground text-center leading-tight mt-0.5">
                           {skill.detail}
                         </span>
                       )}

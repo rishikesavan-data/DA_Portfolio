@@ -52,16 +52,21 @@ const About = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 * i }}
-              className="glass-panel px-8 py-5 hover-lift glow-border group flex items-center gap-6"
+              className="glass-panel px-5 py-4 md:px-8 md:py-5 hover-lift glow-border group flex flex-col gap-2.5 md:flex-row md:items-center md:gap-6"
             >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors liquid-glass-icon">
-                <card.icon size={22} className="text-primary dark:text-[#CDCDCD]" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-display text-xl font-semibold mb-1.5">
+              <div className="flex items-center gap-3 md:contents">
+                <div className="w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors liquid-glass-icon">
+                  <card.icon className="w-4 h-4 md:w-[22px] md:h-[22px] text-primary dark:text-[#CDCDCD]" />
+                </div>
+                <h3 className="font-display text-lg font-semibold md:hidden">
                   {card.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="hidden md:block font-display text-xl font-semibold mb-1.5">
+                  {card.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed break-words">
                   {card.description}
                 </p>
               </div>
