@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -57,22 +57,22 @@
   }
 
   .dark {
-    --background: 222 47% 7%;
+    --background: 0 0% 0%;
     --foreground: 210 40% 98%;
 
-    --card: 222 47% 10%;
+    --card: 0 0% 5.5%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 10%;
+    --popover: 0 0% 5.5%;
     --popover-foreground: 210 40% 98%;
 
     --primary: 226 70% 60%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 0 0% 13.7%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 0 0% 13.7%;
     --muted-foreground: 215 20.2% 65.1%;
 
     --accent: 250 60% 70%;
@@ -81,15 +81,15 @@
     --destructive: 0 72.2% 50.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 20%;
-    --input: 217.2 32.6% 20%;
+    --border: 0 0% 13.7%;
+    --input: 0 0% 13.7%;
     --ring: 226 70% 60%;
 
-    --glass: 222 47% 9% / 0.7;
-    --glass-border: 222 47% 40% / 0.5;
-    --surface-elevated: 222 47% 9%;
-    --glow-primary: 226 70% 60% / 0.35;
-    --glow-accent: 250 60% 70% / 0.35;
+    --glass: 0 0% 5.5% / 0.7;
+    --glass-border: 0 0% 80.4% / 0.14;
+    --surface-elevated: 0 0% 5.5%;
+    --glow-primary: 0 0% 80.4% / 0.14;
+    --glow-accent: 0 0% 38.8% / 0.22;
 
     --sidebar-background: 222.2 47.4% 11.2%;
     --sidebar-foreground: 210 40% 98%;
@@ -114,11 +114,21 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
   }
+  .dark body {
+    font-family: 'JetBrains Mono', monospace;
+    font-size-adjust: 0.50;
+  }
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size-adjust: 0.50;
+  }
 }
 
 @layer utilities {
   .glass-panel {
     @apply bg-surface-elevated/60 backdrop-blur-xl border border-glass-border rounded-xl;
+    isolation: isolate;
+    backface-visibility: hidden;
   }
   .glass-navbar {
     @apply bg-surface-elevated/70 backdrop-blur-2xl border-b border-glass-border;
@@ -142,6 +152,200 @@
   }
   .glow-border:hover {
     box-shadow: 0 0 20px 2px hsl(var(--glow-primary));
+  }
+
+  /* Dark theme Apple Liquid Glass palette: #0E0E0E, #232323, #636363, #CDCDCD */
+  .dark .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(35, 35, 35, 0.58) 0%,
+      rgba(14, 14, 14, 0.72) 55%,
+      rgba(14, 14, 14, 0.82) 100%
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+    backdrop-filter: blur(24px) saturate(120%);
+    border-color: rgba(205, 205, 205, 0.14);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.18),
+      inset 0 -1px 0 0 rgba(99, 99, 99, 0.12),
+      0 8px 32px rgba(14, 14, 14, 0.65);
+  }
+  .dark .glass-navbar {
+    background: linear-gradient(
+      180deg,
+      rgba(35, 35, 35, 0.65) 0%,
+      rgba(14, 14, 14, 0.78) 100%
+    );
+    -webkit-backdrop-filter: blur(28px) saturate(130%);
+    backdrop-filter: blur(28px) saturate(130%);
+    border-color: rgba(205, 205, 205, 0.14);
+    box-shadow:
+      inset 0 -1px 0 0 rgba(99, 99, 99, 0.15),
+      0 8px 32px rgba(14, 14, 14, 0.55);
+  }
+  .dark .glow-border {
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.18),
+      inset 0 -1px 0 0 rgba(99, 99, 99, 0.12),
+      0 8px 32px rgba(14, 14, 14, 0.65);
+  }
+  .dark .glow-border:hover,
+  .dark a.glass-panel:hover,
+  .dark button.glass-panel:hover {
+    border-color: rgba(205, 205, 205, 0.28);
+    background: linear-gradient(
+      145deg,
+      rgba(99, 99, 99, 0.24) 0%,
+      rgba(35, 35, 35, 0.62) 45%,
+      rgba(14, 14, 14, 0.78) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.30),
+      inset 0 -1px 0 0 rgba(99, 99, 99, 0.18),
+      0 12px 36px rgba(14, 14, 14, 0.8),
+      0 0 24px 0 rgba(205, 205, 205, 0.08);
+  }
+  .dark .liquid-glass-icon {
+    background: linear-gradient(
+      145deg,
+      rgba(99, 99, 99, 0.22) 0%,
+      rgba(35, 35, 35, 0.68) 100%
+    );
+    border: 1px solid rgba(205, 205, 205, 0.16);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.22),
+      0 4px 12px rgba(14, 14, 14, 0.5);
+  }
+  .dark .group:hover .liquid-glass-icon {
+    background: linear-gradient(
+      145deg,
+      rgba(205, 205, 205, 0.18) 0%,
+      rgba(99, 99, 99, 0.36) 100%
+    );
+    border-color: rgba(205, 205, 205, 0.32);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.34),
+      0 6px 16px rgba(14, 14, 14, 0.6);
+  }
+  .dark .liquid-glass-btn-primary {
+    background: linear-gradient(
+      180deg,
+      rgba(205, 205, 205, 0.96) 0%,
+      rgba(205, 205, 205, 0.80) 100%
+    );
+    color: #0E0E0E;
+    border: 1px solid rgba(205, 205, 205, 0.55);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.65),
+      0 6px 24px rgba(14, 14, 14, 0.7);
+  }
+  .dark .liquid-glass-btn-primary:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(205, 205, 205, 1) 0%,
+      rgba(205, 205, 205, 0.88) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.8),
+      0 8px 28px rgba(205, 205, 205, 0.14);
+  }
+  .dark .liquid-glass-btn-nav {
+    background: linear-gradient(
+      145deg,
+      rgba(35, 35, 35, 0.62) 0%,
+      rgba(14, 14, 14, 0.78) 100%
+    );
+    border-color: rgba(205, 205, 205, 0.16);
+    color: #CDCDCD;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.2),
+      0 4px 16px rgba(14, 14, 14, 0.55);
+  }
+  .dark .liquid-glass-btn-nav:disabled {
+    color: #636363;
+    border-color: rgba(99, 99, 99, 0.25);
+  }
+  .dark .liquid-glass-btn-nav:hover:not(:disabled) {
+    background: linear-gradient(
+      145deg,
+      rgba(99, 99, 99, 0.34) 0%,
+      rgba(35, 35, 35, 0.72) 100%
+    );
+    border-color: rgba(205, 205, 205, 0.34);
+    color: #CDCDCD;
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.32),
+      0 6px 20px rgba(205, 205, 205, 0.08);
+  }
+  .dark .liquid-glass-overlay {
+    background: linear-gradient(
+      155deg,
+      rgba(35, 35, 35, 0.84) 0%,
+      rgba(14, 14, 14, 0.90) 60%,
+      rgba(14, 14, 14, 0.94) 100%
+    );
+    -webkit-backdrop-filter: blur(28px) saturate(130%);
+    backdrop-filter: blur(28px) saturate(130%);
+    border-color: rgba(205, 205, 205, 0.16);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.2),
+      inset 0 -1px 0 0 rgba(99, 99, 99, 0.14),
+      0 16px 48px rgba(14, 14, 14, 0.85);
+  }
+  .dark .timeline-hover-card {
+    background: linear-gradient(
+      155deg,
+      rgba(35, 35, 35, 0.99) 0%,
+      rgb(14, 14, 14) 60%,
+      rgb(14, 14, 14) 100%
+    );
+    -webkit-backdrop-filter: blur(36px) saturate(130%);
+    backdrop-filter: blur(36px) saturate(130%);
+  }
+  .dark .liquid-glass-subcard {
+    background: linear-gradient(
+      145deg,
+      rgba(35, 35, 35, 0.52) 0%,
+      rgba(14, 14, 14, 0.68) 100%
+    );
+    border-color: rgba(205, 205, 205, 0.12);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.14),
+      0 4px 16px rgba(14, 14, 14, 0.45);
+  }
+  .dark .liquid-glass-subcard:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(99, 99, 99, 0.24) 0%,
+      rgba(35, 35, 35, 0.64) 100%
+    );
+    border-color: rgba(205, 205, 205, 0.28);
+    box-shadow:
+      inset 0 1px 0 0 rgba(205, 205, 205, 0.26),
+      0 8px 24px rgba(14, 14, 14, 0.65);
+  }
+  .dark .gradient-text {
+    background-image: linear-gradient(90deg, #3FB950 0%, #7EE787 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .font-display,
+  .dark .font-sans {
+    font-family: 'JetBrains Mono', monospace;
+    font-size-adjust: 0.50;
+  }
+  .dark .navbar-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size-adjust: none;
   }
   .section-padding {
     @apply px-6 md:px-12 lg:px-24 py-14 md:py-20;
@@ -186,4 +390,68 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+/* Organic ink-bleed theme transition (active only during toggle) */
+@keyframes ink-transition-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.ink-transitioning::view-transition,
+html.ink-transitioning::view-transition-group(*),
+html.ink-transitioning::view-transition-image-pair(*),
+html.ink-transitioning::view-transition-old(*),
+html.ink-transitioning::view-transition-new(*) {
+  pointer-events: none !important;
+}
+
+/* Prevent transition-all from animating backdrop-filter/background/shadows
+   while startViewTransition swaps themes (avoids Chromium blank/sliced card tiles). */
+html.ink-transitioning .glass-panel,
+html.ink-transitioning .glass-navbar,
+html.ink-transitioning .liquid-glass-icon,
+html.ink-transitioning .liquid-glass-subcard,
+html.ink-transitioning .liquid-glass-btn-nav,
+html.ink-transitioning .liquid-glass-btn-primary,
+html.ink-transitioning .liquid-glass-overlay {
+  transition: none !important;
+}
+
+html.ink-transitioning::view-transition-old(root),
+html.ink-transitioning::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+/* Keep the live new theme completely unmasked so cards, text, icons, and
+   backdrop-filter layers never glitch under an SVG filter mask. */
+html.ink-transitioning::view-transition-new(root) {
+  animation: none;
+  z-index: 1;
+}
+
+/* Punch the organic ink-bleed reveal out of the static old snapshot. */
+html.ink-transitioning::view-transition-old(root) {
+  animation: ink-transition-hold var(--ink-duration, 5500ms) linear forwards;
+  z-index: 2;
+  -webkit-mask: var(--ink-mask-url);
+  mask: var(--ink-mask-url);
+}
+
+html.ink-transitioning::view-transition-group(theme-toggle) {
+  z-index: 10000;
+  animation-duration: 0ms;
+}
+
+html.ink-transitioning::view-transition-old(theme-toggle) {
+  display: none;
+}
+
+html.ink-transitioning::view-transition-new(theme-toggle) {
+  animation: none;
+  mix-blend-mode: normal;
 }

@@ -21,7 +21,7 @@ const socials = [
 
 const Contact = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -71,7 +71,7 @@ const Contact = () => {
             className="glass-panel p-8 space-y-5"
           >
             <div className="relative">
-              <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground" />
+              <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground dark:text-[#CDCDCD]" />
               <input
                 type="text"
                 placeholder="Your Name"
@@ -83,7 +83,7 @@ const Contact = () => {
               />
             </div>
             <div className="relative">
-              <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground" />
+              <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground dark:text-[#CDCDCD]" />
               <input
                 type="email"
                 placeholder="Your Email"
@@ -95,7 +95,7 @@ const Contact = () => {
               />
             </div>
             <div className="relative">
-              <MessageSquare size={16} className="absolute left-4 top-4 text-foreground" />
+              <MessageSquare size={16} className="absolute left-4 top-4 text-foreground dark:text-[#CDCDCD]" />
               <textarea
                 placeholder="Your Message"
                 required
@@ -108,7 +108,7 @@ const Contact = () => {
             </div>
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-foreground text-background font-medium text-sm hover-lift flex items-center justify-center gap-2 transition-all"
+              className="w-full py-3.5 rounded-xl bg-foreground text-background font-medium text-sm hover-lift flex items-center justify-center gap-2 transition-all liquid-glass-btn-primary"
             >
               {submitted ? (
                 "Message Sent!"
@@ -145,10 +145,10 @@ const Contact = () => {
                     animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6, delay: 0.4 + 0.1 * i }}
                     whileHover={{ x: 6 }}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-all group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-all group liquid-glass-subcard"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <s.icon size={20} className="text-primary" />
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors liquid-glass-icon">
+                      <s.icon size={20} className="text-primary dark:text-[#CDCDCD]" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold">{s.platform}</p>

@@ -20,7 +20,7 @@ const Footer = () => (
             href={link.href}
             target={link.href.startsWith("mailto:") ? undefined : "_blank"}
             rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-            className="text-foreground hover:text-primary hover:-translate-y-0.5 transition-all"
+            className="text-foreground dark:text-[#CDCDCD]/80 hover:text-primary dark:hover:text-[#CDCDCD] hover:-translate-y-0.5 transition-all"
             aria-label={link.label}
           >
             <link.icon size={20} />

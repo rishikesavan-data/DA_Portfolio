@@ -33,7 +33,7 @@ const Navbar = () => {
         }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-16">
-        <a href="#" className="font-display text-xl font-bold gradient-text">
+        <a href="#" className="font-display text-xl font-bold gradient-text navbar-name">
           Rishi Kesavan R
         </a>
 
@@ -44,6 +44,11 @@ const Navbar = () => {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  onClick={() => {
+                    if (item.href === "#timeline") {
+                      window.dispatchEvent(new CustomEvent("timeline:restart"));
+                    }
+                  }}
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
                 >
                   {item.label}
@@ -59,7 +64,7 @@ const Navbar = () => {
         <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
           <button
-            className="text-foreground"
+            className="text-foreground dark:text-[#CDCDCD]"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -94,6 +99,9 @@ const Navbar = () => {
                             top: targetPosition,
                             behavior: "smooth"
                           });
+                          if (item.href === "#timeline") {
+                            window.dispatchEvent(new CustomEvent("timeline:restart"));
+                          }
                         }
                       }, 350);
                     }}

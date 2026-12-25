@@ -13,6 +13,13 @@ type Certification = {
 
 const certifications: Certification[] = [
   {
+    title: "AI/ML Trainee ",
+    issuer: "Dr Reddy's Foundation (DRF)",
+    date: "Aug 2026 - Nov 2026",
+    // websiteLink: "https://www.coursera.org/account/accomplishments/verify/H6JXJCD5ZUVS",
+    // certificatePdf: "/Certificate Pdf/Coursera - Introduction to Web Development Certificate.pdf",
+  },
+  {
     title: "Deloitte Australia - Data Analytics Job Simulation",
     issuer: "Forage",
     date: "Jan 2026",
@@ -25,13 +32,6 @@ const certifications: Certification[] = [
     link: "/Certificate Pdf/Infosys Foundation and ICT Academy Data Analytics Course.pdf",
   },
   /*{
-    title: "Introduction to Web Development",
-    issuer: "Coursera",
-    date: "Jul 2023",
-    websiteLink: "https://www.coursera.org/account/accomplishments/verify/H6JXJCD5ZUVS",
-    certificatePdf: "/Certificate Pdf/Coursera - Introduction to Web Development Certificate.pdf",
-  },*/
-  /*{
     title: "Python for Data Analysis",
     issuer: "DataCamp",
     date: "2023",
@@ -41,7 +41,7 @@ const certifications: Certification[] = [
 
 const Certifications = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
 
   return (
     <section id="certifications" className="section-padding relative" ref={ref}>
@@ -65,15 +65,17 @@ const Certifications = () => {
             const hasTwoLinks = "websiteLink" in cert && "certificatePdf" in cert;
             const cardContent = (
               <>
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
-                  <Award size={20} className="text-primary dark:text-foreground" />
+                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors liquid-glass-icon">
+                  <Award size={20} className="text-primary dark:text-[#CDCDCD]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-display text-sm font-semibold mb-1 leading-snug">
                     {cert.title}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    {cert.issuer} · {cert.date}
+                    {cert.issuer}
+                    <br />
+                    {cert.date}
                   </p>
                   {hasTwoLinks && (
                     <div className="flex flex-wrap gap-2 mt-3">
@@ -103,7 +105,7 @@ const Certifications = () => {
                 {!hasTwoLinks && (
                   <ExternalLink
                     size={14}
-                    className="text-foreground opacity-0 group-hover:opacity-100 transition-opacity mt-1 shrink-0"
+                    className="text-foreground dark:text-[#CDCDCD] opacity-0 group-hover:opacity-100 transition-opacity mt-1 shrink-0"
                   />
                 )}
               </>

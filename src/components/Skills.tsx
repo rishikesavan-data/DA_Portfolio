@@ -6,44 +6,77 @@ import {
   Code,
   BarChart3,
   GitBranch,
-  Terminal,
+  Github,
   FileSpreadsheet,
+  Table,
   LineChart,
-  PieChart,
+  Brain,
+  BrainCircuit,
+  Flame,
+  ScanEye,
   BookOpen,
-  Bot,
   Sparkles,
-  Command,
-  MonitorSmartphone,
-  Cpu,
-  Heart,
-  Monitor,
+  Cloud,
+  Server,
+  type LucideIcon,
 } from "lucide-react";
 
-const skillGroups = [
+type SkillItem = {
+  name: string;
+  detail?: string;
+  icon: LucideIcon;
+};
+
+type SkillGroup = {
+  category: string;
+  skills: SkillItem[];
+};
+
+const skillGroups: SkillGroup[] = [
   {
-    category: "Data Analysis",
+    category: "Programming & Database",
     skills: [
+      { name: "Python", icon: Code },
       { name: "SQL (MySQL)", icon: Database },
+    ],
+  },
+  {
+    category: "Data Analytics & Visualization",
+    skills: [
       { name: "Excel", icon: FileSpreadsheet },
-      { name: "Python (Pandas)", icon: Code },
-      { name: "Power Query", icon: FileSpreadsheet },
-      { name: "DAX", icon: Code },
-    ],
-  },
-  {
-    category: "Visualization",
-    skills: [
-      { name: "Power BI", icon: BarChart3 },
+      { name: "Power BI", detail: "(Power Query, DAX)", icon: BarChart3 },
+      { name: "Pandas", icon: Table },
       { name: "Matplotlib", icon: LineChart },
-      { name: "Seaborn", icon: PieChart },
     ],
   },
   {
-    category: "Tools",
+    category: "AI & Machine Learning",
     skills: [
-      { name: "GitHub", icon: GitBranch },
-      { name: "VS Code", icon: Terminal },
+      { name: "Machine Learning", icon: Brain },
+      { name: "Deep Learning", icon: BrainCircuit },
+      { name: "PyTorch", icon: Flame },
+      { name: "Image Classification", icon: ScanEye },
+    ],
+  },
+  {
+    category: "Generative AI",
+    skills: [
+      { name: "Large Language Models (LLMs)", icon: Sparkles },
+      { name: "Retrieval-Augmented Generation (RAG)", icon: BookOpen },
+    ],
+  },
+  {
+    category: "Backend Development & Cloud",
+    skills: [
+      { name: "FastAPI", icon: Server },
+      { name: "AWS S3", icon: Cloud },
+    ],
+  },
+  {
+    category: "Tools & Version Control",
+    skills: [
+      { name: "Git", icon: GitBranch },
+      { name: "GitHub", icon: Github },
     ],
   },
   /* {
@@ -61,7 +94,7 @@ const skillGroups = [
 
 const Skills = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
   const isMobile = useIsMobile();
 
   return (
@@ -92,17 +125,26 @@ const Skills = () => {
               <h3 className="font-display text-lg font-semibold mb-5 text-muted-foreground">
                 {group.category}
               </h3>
-              <div className="grid grid-cols-3 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {group.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="glass-panel h-16 md:h-20 flex flex-col items-center justify-center gap-1 md:gap-2 hover-lift glow-border group cursor-default"
+                    className="glass-panel h-full min-h-16 md:min-h-20 px-2 py-2 flex flex-col items-center justify-center gap-1 md:gap-2 hover-lift glow-border group cursor-default"
                   >
                     <skill.icon
                       size={isMobile ? 18 : 24}
-                      className="text-primary dark:text-foreground group-hover:rotate-12 transition-transform"
+                      className="text-primary dark:text-[#CDCDCD] group-hover:rotate-12 transition-transform shrink-0"
                     />
-                    <span className="text-[10px] md:text-xs font-medium text-center">{skill.name}</span>
+                    <div className="flex flex-col items-center">
+                      <span className="text-[10px] md:text-xs font-medium text-center leading-tight break-words">
+                        {skill.name}
+                      </span>
+                      {skill.detail && (
+                        <span className="text-[9px] md:text-[10px] text-muted-foreground text-center leading-tight mt-0.5">
+                          {skill.detail}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>

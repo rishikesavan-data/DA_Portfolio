@@ -39,18 +39,24 @@ const useTypingEffect = (text: string, speed = 80, delay = 400) => {
   const [done, setDone] = useState(false);
   useEffect(() => {
     let i = 0;
+    let interval: ReturnType<typeof setInterval> | null = null;
     const timeout = setTimeout(() => {
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setDisplayed(text.slice(0, i + 1));
         i++;
         if (i >= text.length) {
-          clearInterval(interval);
+          if (interval) {
+            clearInterval(interval);
+            interval = null;
+          }
           setDone(true);
         }
       }, speed);
-      return () => clearInterval(interval);
     }, delay);
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
   }, [text, speed, delay]);
   return { displayed, done };
 };
@@ -75,7 +81,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6"
+          className="font-display text-5xl md:text-7xl lg:text-8xl dark:text-[2.6rem] dark:md:text-[3.9rem] dark:lg:text-[5.25rem] font-bold leading-tight mb-6"
         >
           {displayed.includes("Rishi") ? (
             <>
@@ -94,8 +100,9 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
         >
-          Data Analyst — turning complex data into actionable insights
-          with SQL, Excel and Power BI.
+          AI/ML Engineer — developing AI-powered applications and
+          transforming complex data into actionable insights
+          using Python, SQL, Excel and Power BI.
         </motion.p>
 
         <motion.div
@@ -106,7 +113,7 @@ const Hero = () => {
         >
           <a
             href="#projects"
-            className="px-8 py-3.5 rounded-full bg-foreground text-background font-medium text-sm hover-lift transition-all"
+            className="px-8 py-3.5 rounded-full bg-foreground text-background font-medium text-sm hover-lift transition-all liquid-glass-btn-primary"
           >
             View Projects
           </a>
@@ -126,7 +133,7 @@ const Hero = () => {
           transition={{ delay: 1.5, duration: 1 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
-          <a href="#about" className="text-muted-foreground dark:text-foreground animate-float block">
+          <a href="#about" className="text-muted-foreground dark:text-[#CDCDCD] animate-float block">
             <ArrowDown size={20} />
           </a>
         </motion.div>
