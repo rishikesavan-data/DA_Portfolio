@@ -64,10 +64,10 @@ const useTypingEffect = (text: string, speed = 80, delay = 400) => {
 const Hero = () => {
   const { displayed, done } = useTypingEffect("Hi, I'm Rishi", 70, 600);
   return (
-    <section className="relative min-h-screen pt-16 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[100svh] md:min-h-screen pt-24 pb-[max(4.5rem,calc(env(safe-area-inset-bottom)+3.5rem))] md:pt-16 md:pb-0 flex items-center justify-center overflow-x-clip md:overflow-hidden">
       <RadarPulse />
 
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div className="relative z-10 isolate text-center max-w-4xl mx-auto px-6 [transform:translateZ(0)] [backface-visibility:hidden] md:[transform:none] md:[backface-visibility:visible]">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
+        className="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] md:bottom-6 left-1/2 -translate-x-1/2 z-10"
       >
         <a href="#about" className="text-muted-foreground dark:text-[#CDCDCD] animate-float block">
           <ArrowDown size={20} />
