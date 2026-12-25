@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, Eye } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const RadarPulse = () => {
@@ -118,26 +118,27 @@ const Hero = () => {
             View Projects
           </a>
           <a
-            href="DA_Portfolio\public\Resume\Rishi_Kesavan_Data_Analyst_Resume.pdf"
-            download
+            href="/Resume/Rishi_Kesavan_Aiml_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-3.5 rounded-full glass-panel font-medium text-sm hover-lift flex items-center gap-2 text-foreground"
           >
-            <Download size={16} />
-            Download Resume
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <a href="#about" className="text-muted-foreground dark:text-[#CDCDCD] animate-float block">
-            <ArrowDown size={20} />
+            <Eye size={16} />
+            View Resume
           </a>
         </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
+      >
+        <a href="#about" className="text-muted-foreground dark:text-[#CDCDCD] animate-float block">
+          <ArrowDown size={20} />
+        </a>
+      </motion.div>
     </section>
   );
 };
